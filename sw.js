@@ -1,4 +1,4 @@
-const C="v18",F=[
+const C="v19",F=[
   "./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","privacy.html",
   "ads-config.js","ads.js","supabase-config.js","admin.html","admin.js","supabase-schema.sql","SUPABASE_SETUP.txt",
   "website-project/index.html","website-project/style.css","website-project/script.js","website-project/README.txt",
