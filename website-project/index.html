@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="موقع تعليمي تفاعلي لتعلم أساسيات إنشاء المواقع خطوة بخطوة">
+  <meta name="theme-color" content="#146b5b">
+  <title>خطوة | اتعلم بناء المواقع</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="خطوة، الصفحة الرئيسية"><span aria-hidden="true">⌘</span> خطوة</a>
+    <nav aria-label="التنقل الرئيسي">
+      <a href="#lessons">الدروس</a>
+      <a href="#about">عن الموقع</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="تغيير المظهر">◐</button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <p class="eyebrow">تعلم بالتجربة، مش بالحفظ</p>
+      <h1>كل موقع كبير بدأ <span>بخطوة صغيرة</span></h1>
+      <p class="intro">دروس قصيرة تشرح HTML وCSS وJavaScript بلغة بسيطة. اقرأ الفكرة، شوف مثالها، جرّب سؤالًا، وسجّل تقدمك.</p>
+      <a class="button" href="#lessons">ابدأ أول درس <span aria-hidden="true">←</span></a>
+      <div class="progress-card" aria-live="polite">
+        <div class="progress-label"><strong>تقدمك</strong><span id="progress-text">٠ من ٨ دروس</span></div>
+        <progress id="progress-bar" max="8" value="0" aria-label="تقدم الدروس"></progress>
+      </div>
+    </section>
+
+    <section class="section" id="lessons">
+      <div class="section-heading">
+        <div><p class="eyebrow">تعلم على مهلك</p><h2>اختار درسًا وابدأ</h2></div>
+        <button class="text-button" id="reset-progress" type="button">إعادة التقدم</button>
+      </div>
+      <label class="search-label" for="lesson-search">ابحث في الدروس</label>
+      <input id="lesson-search" class="search" type="search" placeholder="مثال: الألوان، زر، HTML">
+      <div class="filters" role="group" aria-label="تصفية حسب التقنية">
+        <button type="button" class="filter active" data-filter="all" aria-pressed="true">الكل</button>
+        <button type="button" class="filter" data-filter="HTML" aria-pressed="false">HTML</button>
+        <button type="button" class="filter" data-filter="CSS" aria-pressed="false">CSS</button>
+        <button type="button" class="filter" data-filter="JavaScript" aria-pressed="false">JavaScript</button>
+      </div>
+      <div class="lesson-grid" id="lesson-list" aria-live="polite"></div>
+      <section id="lesson-view" class="lesson-view" aria-live="polite" hidden></section>
+      <noscript><p>فعّل JavaScript لعرض الدروس والأسئلة التفاعلية.</p></noscript>
+    </section>
+
+    <section class="section about" id="about">
+      <p class="eyebrow">عن خطوة</p>
+      <h2>التعلم بالممارسة</h2>
+      <p>كل درس يقدم فكرة واحدة ومثالًا صغيرًا وتدريبًا. تقدمك محفوظ على هذا الجهاز فقط. هذا نموذج تعليمي؛ إضافة تسجيل دخول أو مزامنة بين الأجهزة تحتاج خادمًا.</p>
+    </section>
+  </main>
+  <footer><p>موقع تعليمي بسيط مبني بـ HTML وCSS وJavaScript.</p></footer>
+</body>
+</html>

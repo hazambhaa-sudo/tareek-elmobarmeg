@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+python-project/tasks.json
+ai-project/iris_model.joblib
