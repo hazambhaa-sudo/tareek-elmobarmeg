@@ -88,6 +88,7 @@ footer{margin-top:32px;color:var(--mut);font-size:.85rem;text-align:center}
 <main><div id="app"></div><footer>تطوير: طريق المبرمج · <a href="privacy.html" style="color:inherit">سياسة الخصوصية</a></footer></main>
 <script src="ads-config.js"></script>
 <script src="ads.js"></script>
+<script src="supabase-config.js"></script>
 <script>
 const TRACKS=[
 {id:"base",name:"أساسيات البرمجة",ch:[
@@ -620,7 +621,9 @@ TRACKS.forEach(track=>{
   if(!lesson.c&&examples[index])lesson.example=examples[index];
  });
 });
+window.APP_CONTENT={tracks:TRACKS,lessonGuides:LESSON_GUIDES};
 const app=document.getElementById('app');
+let contentLoadMessage='';
 const themeBtn=document.getElementById('themeBtn');
 const storedTheme=(()=>{
   try{return localStorage.getItem('theme')}catch(e){return null}
@@ -691,7 +694,7 @@ function adSlot(place){
  return slot
 }
 const count=t=>t.ch.filter((_,i)=>done[key(t,i)]).length;
-const total=TRACKS.reduce((s,t)=>s+t.ch.length,0);
+const total=()=>TRACKS.reduce((s,t)=>s+t.ch.length,0);
 function bar(v,m,label='التقدم'){const b=el('progress','',{max:m,value:v,ariaLabel:label});b.setAttribute('aria-label',`${label}: ${v} من ${m}`);return b}
 function home(){
  app.replaceChildren();
@@ -700,10 +703,11 @@ function home(){
  const resumeIndex=resumeTrack.ch.findIndex((_,i)=>!done[key(resumeTrack,i)]);
  const hero=el('section','',{className:'hero'});
  hero.append(el('small','لا تحتاج خبرة سابقة',{className:'mut'}),el('h1','ابدأ من الصفر، وابنِ مشروعك بنفسك'),el('p','شرح بسيط خطوة بخطوة، أمثلة عملية، مراجعة وتدريب. ابدأ بالأساسيات ثم انتقل للمسار الذي تحبه.'));
- hero.append(bar(n,total,'التقدم الكلي'));
+ hero.append(bar(n,total(),'التقدم الكلي'));
+ if(contentLoadMessage)hero.append(el('p',contentLoadMessage,{className:'content-warning','role':'status'}));
  hero.append(el('button',n?'كمّل التعلّم ←':'ابدأ أول درس ←',{className:'p',onclick:()=>lesson(resumeTrack,resumeIndex<0?0:resumeIndex)}));
  const stats=el('section','',{className:'stats','aria-label':'ملخص التعلم'});
- [[TRACKS.length,'مسارات'],[total,'درس'],[n,'مكتمل']].forEach(([v,label])=>{const s=el('div','',{className:'stat'});s.append(el('strong',String(v)),el('small',label));stats.append(s)});
+ [[TRACKS.length,'مسارات'],[total(),'درس'],[n,'مكتمل']].forEach(([v,label])=>{const s=el('div','',{className:'stat'});s.append(el('strong',String(v)),el('small',label));stats.append(s)});
  const heading=el('div','',{className:'section-heading'});heading.append(el('h2','اختار مسارك'),el('small','تعلّم على راحتك'));
  const search=el('input','',{type:'search',className:'search',placeholder:'ابحث عن مسار أو مفهوم…',autocomplete:'off','aria-label':'البحث في الدروس'});
  const l=el('div','',{className:'list'});
@@ -845,6 +849,36 @@ function lesson(t,i){const c=t.ch[i];app.replaceChildren();
   res.textContent=`درجتك ${s} من ${qs.length}. `+(pass?'نجحت. حددنا لك مراجعة لبكرة.':'راجع البطاقات وحاول تاني.');res.className=pass?'ok':'no'};
  add(form,res);
  if(i+1<t.ch.length)add(el('button','الدرس التالي ←',{className:'p',onclick:()=>lesson(t,i+1)}));scrollTo(0,0)}
-home();
+async function loadPublishedContent(){
+ const config=window.SUPABASE_CONFIG||{};
+ const baseUrl=typeof config.url==='string'?config.url.replace(/\/+$/,''):'';
+ const anonKey=typeof config.anonKey==='string'?config.anonKey:'';
+ if(!baseUrl||!anonKey)return;
+ try{
+  const response=await fetch(`${baseUrl}/rest/v1/site_content?select=content&id=eq.1`,{
+   headers:{apikey:anonKey,Authorization:`Bearer ${anonKey}`}
+  });
+  if(!response.ok)throw new Error(`Content request failed (${response.status}).`);
+  const rows=await response.json();
+  if(!Array.isArray(rows)||!rows.length)return;
+  const content=rows[0].content;
+  if(!content||!Array.isArray(content.tracks)||!content.lessonGuides)
+   throw new Error('Published course content has an invalid shape.');
+  for(const track of content.tracks){
+   if(!track||typeof track.id!=='string'||!Array.isArray(track.ch)||
+      !Array.isArray(content.lessonGuides[track.id])||
+      content.lessonGuides[track.id].length!==track.ch.length)
+    throw new Error('Published course content failed validation.');
+  }
+  TRACKS.splice(0,TRACKS.length,...content.tracks);
+  Object.keys(LESSON_GUIDES).forEach(id=>delete LESSON_GUIDES[id]);
+  Object.assign(LESSON_GUIDES,content.lessonGuides);
+ }catch(error){
+  console.error('Could not load published course content.',error);
+  contentLoadMessage='تعذر تحميل آخر تعديلات المحتوى؛ المعروض الآن هو المحتوى الأساسي. تحقق من إعدادات الاتصال.';
+ }
+}
+if(new URLSearchParams(location.search).get('adminSource')==='1')home();
+else loadPublishedContent().then(home);
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body></html>

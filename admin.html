@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0b7a66">
+  <title>إدارة المحتوى | طريق المبرمج</title>
+  <style>
+    :root{font:16px/1.7 Tahoma,Arial,sans-serif;color:#17302a;background:#f3f6f5}
+    *{box-sizing:border-box}
+    body{max-width:760px;margin:0 auto;padding:24px 16px}
+    main{padding:24px;background:#fff;border:1px solid #d5e0dd;border-radius:18px}
+    h1{line-height:1.3}
+    label{display:block;margin:14px 0 5px;font-weight:700}
+    input,select,textarea,button{font:inherit}
+    input,select,textarea{width:100%;padding:10px;border:1px solid #b9cbc5;border-radius:9px}
+    textarea{min-height:110px}
+    button{padding:10px 14px;border:0;border-radius:9px;background:#0b7a66;color:#fff;cursor:pointer}
+    button.secondary{background:#e7f3ef;color:#17302a}
+    button.danger{background:#a52a23}
+    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .row button{flex:1}
+    .note{padding:12px;background:#e7f3ef;border-radius:9px}
+    .error{color:#a52a23}
+    [hidden]{display:none!important}
+    fieldset{margin-top:16px;border:1px solid #d5e0dd;border-radius:10px}
+    legend{font-weight:700}
+    iframe{display:none}
+  </style>
+</head>
+<body>
+<main>
+  <h1>إدارة دروس طريق المبرمج</h1>
+  <p class="note">سجّل دخولك بحساب المدير، ثم اختر درسًا لتعديله أو أضف درسًا جديدًا. الحفظ ينشر التعديل لكل الزوار.</p>
+  <p id="configWarning" class="error" hidden>أكمل إعداد Supabase أولًا. افتح SUPABASE_SETUP.txt واتبع الخطوات؛ لا تستخدم مفتاح service_role هنا.</p>
+  <form id="loginForm">
+    <label for="email">البريد الإلكتروني للمدير</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">كلمة مرور Supabase</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <div class="row"><button type="submit">تسجيل الدخول</button></div>
+  </form>
+  <section id="editor" hidden>
+    <label for="trackSelect">المسار</label>
+    <select id="trackSelect"></select>
+    <label for="lessonSelect">الدرس</label>
+    <select id="lessonSelect"></select>
+    <div class="row"><button id="newLesson" type="button" class="secondary">إضافة درس</button></div>
+    <form id="lessonForm">
+      <label for="title">عنوان الدرس</label>
+      <input id="title" required maxlength="120">
+      <label for="level">المستوى</label>
+      <select id="level">
+        <option>مبتدئ</option><option>متوسط</option><option>متقدم</option><option>احتراف</option>
+      </select>
+      <label for="explanation">الشرح (يمكن كتابة أكثر من فقرة)</label>
+      <textarea id="explanation" required></textarea>
+      <label for="example">المثال أو الكود</label>
+      <textarea id="example" dir="ltr"></textarea>
+      <label for="practice">التطبيق المطلوب</label>
+      <textarea id="practice" required></textarea>
+      <fieldset>
+        <legend>سؤال مراجعة</legend>
+        <label for="question">السؤال</label>
+        <input id="question" required>
+        <label for="correctAnswer">الإجابة الصحيحة</label>
+        <input id="correctAnswer" required>
+        <label for="wrongAnswer1">إجابة غير صحيحة 1</label>
+        <input id="wrongAnswer1" required>
+        <label for="wrongAnswer2">إجابة غير صحيحة 2</label>
+        <input id="wrongAnswer2" required>
+      </fieldset>
+      <div class="row">
+        <button type="submit">حفظ ونشر</button>
+        <button id="deleteLesson" type="button" class="danger">حذف الدرس</button>
+        <button id="logout" type="button" class="secondary">تسجيل الخروج</button>
+      </div>
+    </form>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p><a href="index.html">العودة إلى الموقع</a></p>
+</main>
+<iframe id="contentSource" title="مصدر الدروس" src="index.html?adminSource=1" aria-hidden="true"></iframe>
+<script src="supabase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
